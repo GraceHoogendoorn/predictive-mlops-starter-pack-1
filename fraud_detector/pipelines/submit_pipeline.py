@@ -68,8 +68,11 @@ def _image_exists(image_uri: str) -> bool:
 
 def _docker_available() -> bool:
     """Check if the local Docker daemon is running."""
-    result = subprocess.run(["docker", "info"], capture_output=True)
-    return result.returncode == 0
+    try:
+        result = subprocess.run(["docker", "info"], capture_output=True)
+        return result.returncode == 0
+    except FileNotFoundError:
+        return False
 
 
 def _build_and_push(image_uri: str) -> None:
@@ -362,6 +365,7 @@ def submit_to_vertex(
             "monitoring_schedule": monitoring_config.get("schedule", "0 8 * * 1"),
         }
     else:
+        from kfp import dsl
         params = {
             "project_id": project_id,
             "region": region,
@@ -371,6 +375,7 @@ def submit_to_vertex(
             "predictions_table": config.get("predictions_table", "fraud_scores"),
             "read_raw_sql": sql["read_raw"],
             "read_unscored_sql": sql["read_unscored"],
+            "run_id": dsl.PIPELINE_JOB_ID_PLACEHOLDER,
         }
 
     pipeline_root = f"gs://{project_id}-fraud-detector-pipeline-root"

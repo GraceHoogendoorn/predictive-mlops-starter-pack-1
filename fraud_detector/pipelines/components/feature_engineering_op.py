@@ -9,6 +9,7 @@ def feature_engineering_op(
     bq_dataset: str,
     feature_table: str,
     read_raw_sql: str,
+    run_id: str,
 ) -> str:
     """Read raw data from BQ, compute rolling features, write feature table back to BQ."""
     import logging

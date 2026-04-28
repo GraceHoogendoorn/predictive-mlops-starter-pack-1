@@ -20,6 +20,7 @@ def scoring_pipeline(
     predictions_table: str = "fraud_scores",
     read_raw_sql: str = "",
     read_unscored_sql: str = "",
+    run_id: str = "",
 ):
     # Step 1: Feature engineering (ensures features are up-to-date)
     fe_task = feature_engineering_op(
@@ -27,6 +28,7 @@ def scoring_pipeline(
         bq_dataset=bq_dataset,
         feature_table=feature_table,
         read_raw_sql=read_raw_sql,
+        run_id=run_id,
     )
 
     # Step 2: Predict
